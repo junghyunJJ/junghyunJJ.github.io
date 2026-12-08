@@ -145,7 +145,7 @@
           </div>
         {%- endif %}
           {% if work_summary.summary %}<p class="publication-summary">{{ work_summary.summary }}</p>{% endif %}
-          {% if work_summary.contribution %}<p class="publication-contribution"><span>My contribution</span>{{ work_summary.contribution | escape }}</p>{% endif %}
+          {% if work_summary.contribution and page.url != '/' %}<p class="publication-contribution"><span>My contribution</span>{{ work_summary.contribution | escape }}</p>{% endif %}
           <!-- Links/Buttons -->
           <div class="links">
           {%- if entry.abstract %}
