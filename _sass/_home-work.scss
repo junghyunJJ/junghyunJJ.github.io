@@ -79,7 +79,7 @@
     min-width: 0;
     padding: clamp(21px, 2.4vw, 34px);
     border-radius: 0;
-    background: var(--atlas-surface);
+    background: var(--global-bg-color);
 
     .software-card-top { display: none; }
     h3 { margin: 0 0 12px; letter-spacing: -.025em; }
@@ -94,7 +94,7 @@
         padding: 3px 0;
         border: 0;
         border-radius: 0;
-        color: var(--global-text-color-light);
+        color: var(--global-theme-color);
         font-size: 12px;
         text-decoration: underline;
         text-underline-offset: 3px;

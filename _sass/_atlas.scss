@@ -86,8 +86,8 @@ em, i, cite, dfn, var, address { font-style: normal; }
     font-size: clamp(38px, 4vw, 56px); line-height: 1.1; letter-spacing: -.045em;
   }
   .section-link { text-decoration: underline; text-underline-offset: 5px; }
-  #research-title span, #software-title span { color: var(--atlas-teal); }
-  #selected-work-title span, #updates-title span { color: var(--atlas-coral); }
+  #research-title span { color: var(--atlas-teal); }
+  #selected-work-title span, #software-title span, #updates-title span { color: var(--atlas-coral); }
 }
 
 @media (max-width: 767px) {
