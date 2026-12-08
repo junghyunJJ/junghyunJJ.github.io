@@ -107,7 +107,26 @@ em, i, cite, dfn, var, address { font-style: normal; }
   #selected-work-title span, #software-title span, #updates-title span { color: var(--atlas-accent); }
 }
 
+.atlas-page {
+  .post-header {
+    display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+    align-items: end; gap: 32px;
+    padding-bottom: clamp(24px, 3.5vw, 48px);
+    margin-bottom: clamp(28px, 3vw, 42px);
+    border-bottom: 1px solid var(--global-divider-color);
+  }
+  .post-title {
+    margin: 0; font: 400 clamp(46px, 6.7vw, 90px)/1.02 Georgia, serif; letter-spacing: -.055em;
+    &::before { content: ""; display: block; width: 36px; height: 2px; margin-bottom: 18px; background: var(--atlas-accent); }
+  }
+  .post-description {
+    max-width: 40ch; margin: 0; font-size: clamp(16px, 1.4vw, 19px); line-height: 1.55;
+  }
+  > article > p { max-width: 72ch; line-height: 1.75; }
+}
+
 @media (max-width: 767px) {
+  .atlas-page .post-header { grid-template-columns: 1fr; gap: 14px; }
   .atlas-spread { grid-template-columns: 1fr; gap: 28px; padding-bottom: 24px; }
   .atlas-intro h1 { font-size: clamp(58px, 11vw, 80px); line-height: 1.02; margin-bottom: 18px; }
   .atlas-intro h1 span { display: inline; }

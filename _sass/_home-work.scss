@@ -68,7 +68,9 @@
       p { margin: 0; line-height: 1.65; }
     }
   }
+}
 
+:is(.academic-home, .atlas-page) {
   .software-grid {
     gap: 1px;
     border: 1px solid var(--global-divider-color);
@@ -81,7 +83,6 @@
     border-radius: 0;
     background: var(--global-bg-color);
 
-    .software-card-top { display: none; }
     h3 { margin: 0 0 12px; letter-spacing: -.025em; }
     p { margin-bottom: 22px; }
     .text-link { font-size: 13px; }
@@ -106,7 +107,15 @@
       }
     }
   }
+}
 
+.atlas-page .software-grid {
+  margin-top: clamp(24px, 3vw, 40px);
+  .software-card-top { margin-bottom: 16px; }
+}
+
+.academic-home {
+  .software-card-top { display: none; }
   .updates-list {
     li { padding: 18px 0; }
     time { padding-top: 2px; color: var(--global-theme-color); }

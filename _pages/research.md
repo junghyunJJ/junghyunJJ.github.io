@@ -1,5 +1,6 @@
 ---
 layout: page
+page_class: atlas-page
 title: Research
 permalink: /research/
 description: EHR foundation models, AI agents, spatial and single-cell omics, and integrative genomics.

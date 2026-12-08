@@ -1,5 +1,6 @@
 ---
 layout: page
+page_class: atlas-page
 title: Software
 permalink: /software/
 description: Research software and tools for computational biology and agentic AI workflows.

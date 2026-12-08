@@ -1,5 +1,6 @@
 ---
 layout: page
+page_class: atlas-page
 permalink: /publications/
 title: Publications
 description: Publications, preprints, and ongoing manuscripts in computational biology and AI.
