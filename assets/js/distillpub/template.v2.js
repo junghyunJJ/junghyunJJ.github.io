@@ -4383,7 +4383,7 @@ d-footnote-list a.footnote-backlink {
 
           const backlink = document.createElement('a');
           backlink.setAttribute('class', 'footnote-backlink');
-          backlink.textContent = '[↩]';
+          backlink.textContent = 'Back to text';
           backlink.href = '#' + footnote.id;
 
           listItem.appendChild(backlink);

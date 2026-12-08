@@ -29,15 +29,8 @@
     font: 400 clamp(23px, 2.2vw, 30px)/1.18 Georgia, serif;
     letter-spacing: -.028em;
 
-    a {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 16px;
-      color: var(--global-text-color);
-    }
-    a:hover { color: var(--global-hover-color); text-decoration: none; }
-    span { font: 18px/1 system-ui, sans-serif; color: var(--atlas-coral); }
+    a { display: block; color: var(--global-text-color); }
+    a:hover { color: var(--global-hover-color); text-decoration: underline; }
   }
 
   .research-question {

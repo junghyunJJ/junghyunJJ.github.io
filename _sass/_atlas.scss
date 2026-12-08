@@ -66,7 +66,7 @@ em, i, cite, dfn, var, address { font-style: normal; }
   a { text-decoration: underline; text-underline-offset: .16em; }
 }
 .atlas-intro .academic-button {
-  border-radius: 3px; padding: 10px 16px; gap: 16px;
+  border-radius: 3px; padding: 10px 16px;
   &.primary { background: var(--atlas-coral); border-color: var(--atlas-coral); color: var(--global-bg-color); }
   &.primary:hover { background: var(--global-text-color); border-color: var(--global-text-color); }
 }

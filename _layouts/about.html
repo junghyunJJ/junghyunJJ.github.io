@@ -10,8 +10,8 @@ layout: default
         <div class="atlas-intro-text">{{ site.data.home.tagline | markdownify }}</div>
         {{ content }}
         <div class="hero-actions">
-          <a class="academic-button primary" href="{{ '/research/' | relative_url }}">Explore research <span aria-hidden="true">↗</span></a>
-          <a class="academic-button" href="{{ '/assets/pdf/JJ_CV.pdf' | relative_url }}">Download CV <span aria-hidden="true">↓</span></a>
+          <a class="academic-button primary" href="{{ '/research/' | relative_url }}">Explore research</a>
+          <a class="academic-button" href="{{ '/assets/pdf/JJ_CV.pdf' | relative_url }}">Download CV</a>
         </div>
       </div>
       <aside class="atlas-portrait" aria-label="Profile and contact">
@@ -36,7 +36,7 @@ layout: default
   <section id="research" class="home-section" aria-labelledby="research-title">
     <div class="section-heading">
       <h2 id="research-title">Research <span>directions</span></h2>
-      <a class="section-link" href="{{ '/research/' | relative_url }}">Explore research <span aria-hidden="true">↗</span></a>
+      <a class="section-link" href="{{ '/research/' | relative_url }}">Explore research</a>
     </div>
     {% include research_cards.html %}
   </section>
@@ -44,7 +44,7 @@ layout: default
   <section id="selected-work" class="home-section" aria-labelledby="selected-work-title">
     <div class="section-heading">
       <h2 id="selected-work-title">Research <span>highlights</span></h2>
-      <a class="section-link" href="{{ '/publications/' | relative_url }}">All publications <span aria-hidden="true">↗</span></a>
+      <a class="section-link" href="{{ '/publications/' | relative_url }}">All publications</a>
     </div>
     <div class="publications">{% include selected_manuscripts.html %}{% bibliography -f papers -q @*[selected=true] %}</div>
   </section>
@@ -52,7 +52,7 @@ layout: default
   <section id="software" class="home-section" aria-labelledby="software-title">
     <div class="section-heading">
       <h2 id="software-title">Open-source <span>software</span></h2>
-      <a class="section-link" href="{{ '/software/' | relative_url }}">Explore software <span aria-hidden="true">↗</span></a>
+      <a class="section-link" href="{{ '/software/' | relative_url }}">Explore software</a>
     </div>
     {% include software_cards.html %}
   </section>
@@ -69,5 +69,5 @@ layout: default
     </ol>
   </section>
 
-  <div class="contact-line"><p>Interested in research or collaboration?</p><a href="mailto:{{ site.email }}">Let's connect <span aria-hidden="true">↗</span></a></div>
+  <div class="contact-line"><p>Interested in research or collaboration?</p><a href="mailto:{{ site.email }}">Let's connect</a></div>
 </div>

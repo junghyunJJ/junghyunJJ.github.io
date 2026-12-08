@@ -21,7 +21,7 @@
         <path d="M3 13h45M3 22h45M3 31h45" stroke-opacity=".5"/><g class="glyph-secondary" stroke-width="4"><path d="M8 13h8m12 0h7M17 22h7m13 0h6M6 31h7m12 0h8"/></g>
         {% endcase %}
       </svg>
-      <h3><a href="{{ '/research/' | relative_url }}#{{ theme.id }}">{{ theme.title }} <span aria-hidden="true">↗</span></a></h3>
+      <h3><a href="{{ '/research/' | relative_url }}#{{ theme.id }}">{{ theme.title }}</a></h3>
     </div>
     {% endif %}
     {% if theme.question %}<p class="research-question">{{ theme.question | escape }}</p>{% endif %}
@@ -34,16 +34,16 @@
       {% if theme.related_papers.size > 0 or theme.related_preprints.size > 0 %}
       <div class="research-related"><span>Related publications</span>
         {% for key in theme.related_papers %}
-        <a href="{{ '/publications/' | relative_url }}#{{ key }}">{{ site.data.publication_summaries[key].topic }} <span aria-hidden="true">↗</span></a>
+        <a href="{{ '/publications/' | relative_url }}#{{ key }}">{{ site.data.publication_summaries[key].topic }}</a>
         {% endfor %}
         {% for id in theme.related_preprints %}
         {% assign work = site.data.manuscripts.ongoing | concat: site.data.manuscripts.preprints | where: "id", id | first %}
-        <a href="{{ '/publications/' | relative_url }}#{{ id }}">{{ work.topic }} (preprint) <span aria-hidden="true">↗</span></a>
+        <a href="{{ '/publications/' | relative_url }}#{{ id }}">{{ work.topic }} (preprint)</a>
         {% endfor %}
       </div>
       {% endif %}
       {% if theme.related_software %}
-      <a class="text-link" href="{{ '/software/' | relative_url }}">Explore related software <span aria-hidden="true">↗</span></a>
+      <a class="text-link" href="{{ '/software/' | relative_url }}">Explore related software</a>
       {% endif %}
     {% endif %}
     {% if include.detailed %}</div>{% endif %}

@@ -80,13 +80,12 @@ main:focus { outline: none; }
 }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .academic-button {
-  display: inline-flex; align-items: center; justify-content: center; gap: 22px;
+  display: inline-flex; align-items: center; justify-content: center;
   border: 1px solid var(--academic-border); border-radius: 4px; padding: 12px 20px;
   color: var(--global-text-color); font-size: 13px; font-weight: 500; text-decoration: none;
   transition: background-color .15s, border-color .15s;
   &:hover { background: var(--academic-soft-bg); color: var(--global-text-color); text-decoration: none; }
   &.primary { background: var(--global-theme-color); border-color: var(--global-theme-color); color: var(--academic-primary-text); }
-  &.primary span { color: inherit; }
   &.primary:hover { background: var(--global-hover-color); border-color: var(--global-hover-color); color: var(--academic-primary-text); }
 }
 .hero-links {
@@ -102,7 +101,6 @@ main:focus { outline: none; }
   h2 { margin: 0; font: 400 34px/1.25 Georgia, serif; letter-spacing: -0.025em; }
 }
 .section-link { flex-shrink: 0; padding-bottom: 4px; font-size: 12px; }
-.section-link span, .text-link > span[aria-hidden] { margin-left: 9px; }
 .research-grid, .software-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 .research-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .research-card {
@@ -140,9 +138,8 @@ main:focus { outline: none; }
 }
 .software-card {
   display: flex; flex-direction: column; background: var(--academic-panel-bg); padding: 26px; border-radius: 3px;
-  .software-card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 35px; }
+  .software-card-top { margin-bottom: 35px; }
   .eyebrow { font-size: 10px; margin: 0; }
-  .software-symbol { font-size: 22px; color: var(--academic-number); }
   h3 { font: 400 28px Georgia, serif; margin-bottom: 14px; }
   h3 a { color: var(--global-text-color); }
   p { font-size: 14px; color: var(--global-text-color-light); line-height: 1.75; margin-bottom: 24px; }
@@ -251,7 +248,7 @@ main:focus { outline: none; }
 @media (max-width: 420px) {
   .publications .row { grid-template-columns: 1fr; gap: 14px; }
   .publications img.preview { width: 140px; height: 105px; }
-  .academic-button { padding: 11px 14px; gap: 12px; }
+  .academic-button { padding: 11px 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
