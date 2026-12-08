@@ -170,7 +170,6 @@ main:focus { outline: none; }
   .author { font-size: 12px; color: var(--global-text-color-light); margin-bottom: 4px; }
   ol.bibliography li .author em.author-self { color: var(--global-text-color); font-style: normal; font-weight: 700; border-bottom: 0; }
   ol.bibliography li .author em.author-self.author-first { border-bottom: 1px solid; }
-  ol.bibliography li .author > span.more-authors:has(em.author-self) { border-bottom: 0; }
   .periodical { font-size: 12px; color: var(--global-text-color-light); }
   .publication-summary { margin: 12px 0 14px; font-size: 13px; line-height: 1.7; color: var(--academic-summary-color); }
   .publication-contribution {
@@ -181,7 +180,7 @@ main:focus { outline: none; }
   .links .btn { margin: 0; padding: 5px 10px; font-size: 10px; color: var(--global-theme-color); border: 1px solid var(--academic-border); border-radius: 3px; background: transparent; box-shadow: none; text-transform: none; }
   .links .btn:hover { background: var(--academic-soft-bg); color: var(--global-hover-color); }
   ol.bibliography li .abbr abbr { font-size: 11px; border-radius: 3px; padding: 8px 10px; min-width: 90px; background-color: var(--academic-badge-bg); box-shadow: none; }
-  div.abstract.hidden.open { margin-top: 16px; padding: 16px; border: 1px solid var(--global-divider-color); border-radius: 3px; font-size: 13px; }
+  div.abstract.open { margin-top: 16px; padding: 16px; border: 1px solid var(--global-divider-color); border-radius: 3px; font-size: 13px; }
 }
 
 #selected-work, #published-work {

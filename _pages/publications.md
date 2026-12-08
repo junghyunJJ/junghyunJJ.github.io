@@ -27,3 +27,5 @@ scholar:
 
 </section>
 </div>
+
+{% include publication_figure_viewer.html %}

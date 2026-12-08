@@ -1,0 +1,8 @@
+{%- assign image_url = include.file -%}
+{%- unless image_url contains '://' -%}
+  {%- assign image_url = image_url | prepend: '/assets/img/publication_preview/' | relative_url -%}
+{%- endunless -%}
+<a class="publication-figure-link" href="{{ image_url | escape }}" aria-label="Enlarge figure for {{ include.title | escape }}">
+  <img class="preview z-depth-1 rounded" src="{{ image_url | escape }}" alt="{{ include.alt | escape }}" loading="lazy" width="600" height="480">
+  <span>Enlarge figure</span>
+</a>

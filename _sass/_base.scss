@@ -619,7 +619,13 @@ footer.sticky-bottom {
           border-bottom: 1px solid;
           font-style: normal;
         }
-        > span.more-authors {
+        .additional-authors { display: block; margin-top: .25em; }
+        > button.more-authors {
+          margin-left: .35em;
+          padding: 0 .1em;
+          border: 0;
+          background: transparent;
+          font: inherit;
           color: var(--global-text-color-light);
           border-bottom: 1px dashed var(--global-text-color-light);
           cursor: pointer;
@@ -643,16 +649,10 @@ footer.sticky-bottom {
           }
         }
       }
-      .hidden {
+      [hidden] { display: none !important; }
+      .publication-panel {
         font-size: 0.875rem;
-        max-height: 0px;
-        overflow: hidden;
-        text-align: justify;
-        transition-property: 0.15s ease;
-        -moz-transition: 0.15s ease;
-        -ms-transition: 0.15s ease;
-        -o-transition: 0.15s ease;
-        transition: all 0.15s ease;
+        text-align: left;
 
         p {
           line-height: 1.4em;
@@ -663,20 +663,6 @@ footer.sticky-bottom {
           line-height: 1.4em;
           padding: 10px;
         }
-      }
-      .hidden.open {
-        max-height: 100em;
-        transition-property: 0.15s ease;
-        -moz-transition: 0.15s ease;
-        -ms-transition: 0.15s ease;
-        -o-transition: 0.15s ease;
-        transition: all 0.15s ease;
-      }
-      div.abstract.hidden {
-        border: dashed 1px var(--global-bg-color);
-      }
-      div.abstract.hidden.open {
-        border-color: var(--global-text-color);
       }
     }
   }

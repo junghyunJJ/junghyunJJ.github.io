@@ -47,6 +47,21 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(main[0].get("id"), "main-content")
         self.assertTrue(any(a.get("href") == "#main-content" for a in home.elements("a")))
 
+    def test_publication_disclosures_start_collapsed(self):
+        for route in ("", "publications"):
+            page = self.page(route)
+            targets = {attrs["id"]: attrs for _, attrs in page.tags if "id" in attrs}
+            kinds = set()
+            for tag, attrs in page.tags:
+                controls = {"more-authors", "abstract", "bibtex"} & set(attrs.get("class", "").split())
+                if not controls or tag == "div":
+                    continue
+                self.assertEqual(tag, "button", f"{route}: {controls}")
+                self.assertEqual(attrs.get("aria-expanded"), "false")
+                self.assertIn("hidden", targets[attrs["aria-controls"]])
+                kinds.update(controls)
+            self.assertTrue({"more-authors", "abstract"} <= kinds)
+
     def test_complete_bibliography_is_preserved(self):
         keys = set(re.findall(r"@\w+\s*\{\s*([^,]+),", (ROOT / "_bibliography/papers.bib").read_text()))
         ids = {attrs["id"] for _, attrs in self.page("publications").tags if "id" in attrs}

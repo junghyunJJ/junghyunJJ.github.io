@@ -6,11 +6,7 @@
       <div class="row">
         <div class="col-sm-2 {% if entry.preview %}preview{% else %}abbr{% endif %}">
         {%- if entry.preview -%}
-          {% if entry.preview contains '://' -%}
-          <img class="preview z-depth-1 rounded" src="{{ entry.preview }}" alt="{{ preview_alt | escape }}" loading="lazy" width="600" height="480">
-          {%- else -%}
-          <img class="preview z-depth-1 rounded" src="{{ entry.preview | prepend: '/assets/img/publication_preview/' | relative_url }}" alt="{{ preview_alt | escape }}" loading="lazy" width="600" height="480">
-          {%- endif -%}
+          {% include publication_figure.html file=entry.preview alt=preview_alt title=entry.title %}
         {%- elsif entry.abbr -%}
           {%- assign abbr_label = entry.abbr | replace: ' (', '<br>(' -%}
           {%- assign badge_style = 'color: #2f2f2f !important;' -%}
@@ -42,7 +38,12 @@
             {% assign author_array_limit = site.max_author_limit %}
           {% endif %}
 
-          {%- for author in entry.author_array limit: author_array_limit -%}
+          {%- assign more_authors = author_array_size | minus: author_array_limit -%}
+          {%- for author in entry.author_array -%}
+            {%- if forloop.index0 == author_array_limit -%}
+              <button type="button" class="more-authors" aria-expanded="false" aria-controls="{{ entry.key }}-authors">Show {{ more_authors }} more author{% if more_authors > 1 %}s{% endif %}</button>
+              <span class="additional-authors" id="{{ entry.key }}-authors" hidden>
+            {%- endif -%}
             {%- assign author_is_self = false -%}
             {%- assign author_last_name = author.last | remove: "¶" | remove: "&" | remove: "*" | remove: "†" | remove: "^" -%}
             {%- if site.scholar.last_name contains author_last_name -%}
@@ -60,68 +61,18 @@
               {%- endfor -%}
             {%- endif -%}
             
-            {%- if forloop.length > 1 -%}
-              {%- if forloop.first == false -%},&nbsp;{%- endif -%}
-              {%- if forloop.last and author_array_limit == author_array_size -%}and&nbsp;{%- endif -%}
-            {%- endif -%}
+            {%- unless forloop.first or forloop.index0 == author_array_limit -%}
+              ,&nbsp;{%- if forloop.last -%}and&nbsp;{%- endif -%}
+            {%- endunless -%}
             {%- if author_is_self -%}
-              <em class="author-self{% if forloop.first or work_summary.role contains 'Co-first author' %} author-first{% endif %}">{{author.first}} {{author.last}}</em>
+              <em class="author-self{% if forloop.first or work_summary.role contains 'Co-first author' %} author-first{% endif %}">{{ author.first | escape }} {{ author.last | escape }}</em>
+            {%- elsif coauthor_url -%}
+              <a href="{{ coauthor_url | escape }}">{{ author.first | escape }} {{ author.last | escape }}</a>
             {%- else -%}
-              {%- if coauthor_url -%}
-                <a href="{{coauthor_url}}">{{author.first}} {{author.last}}</a>
-              {%- else -%}
-                {{author.first}} {{author.last}}
-              {%- endif -%}
+              {{ author.first | escape }} {{ author.last | escape }}
             {%- endif -%}
           {%- endfor -%}
-          {%- assign more_authors = author_array_size | minus: author_array_limit -%}
-          
-          {%- assign more_authors_hide = more_authors | append: " more author" -%}
-          {%- if more_authors > 0 -%}
-            {%- if more_authors > 1 -%}
-              {%- assign more_authors_hide = more_authors_hide | append: "s" -%}
-            {%- endif -%}
-            {%- assign more_authors_show = '' -%}
-            {%- assign more_authors_html = '' -%}
-            {%- for author in entry.author_array offset: author_array_limit -%}
-              {%- assign more_authors_show = more_authors_show | append: author.first | append: " " | append: author.last -%}
-              {%- assign hidden_author_last_name = author.last | remove: "¶" | remove: "&" | remove: "*" | remove: "†" | remove: "^" -%}
-              {%- capture hidden_author -%}
-                {%- if site.scholar.last_name contains hidden_author_last_name and site.scholar.first_name contains author.first -%}
-                  <em class="author-self{% if work_summary.role contains 'Co-first author' %} author-first{% endif %}">{{ author.first | escape }} {{ author.last | escape }}</em>
-                {%- else -%}
-                  {{ author.first | escape }} {{ author.last | escape }}
-                {%- endif -%}
-              {%- endcapture -%}
-              {%- assign more_authors_html = more_authors_html | append: hidden_author -%}
-              {%- unless forloop.last -%}
-                {%- assign more_authors_show = more_authors_show | append: ", " -%}
-                {%- assign more_authors_html = more_authors_html | append: ", " -%}
-              {%- endunless -%}
-            {%- endfor -%}
-            , and
-            <span
-                class="more-authors"
-                data-authors-text="{{ more_authors_show | escape }}"
-                data-authors-html="{{ more_authors_html | escape }}"
-                title="click to view {{more_authors_hide}}"
-                onclick="
-                  var element = $(this);
-                  element.attr('title', '');
-                  var show_more_authors = element.text() == '{{more_authors_hide}}';
-                  var more_authors_text = show_more_authors ? element.attr('data-authors-text') : '{{more_authors_hide}}';
-                  var cursorPosition = 0;
-                  var textAdder = setInterval(function(){
-                    element.text(more_authors_text.substring(0, cursorPosition + 1));
-                    if (++cursorPosition == more_authors_text.length){
-                      clearInterval(textAdder);
-                      if (show_more_authors) { element.html(element.attr('data-authors-html')); }
-                    }
-                }, '{{site.more_authors_animation_delay}}');
-                "
-            >{{more_authors_hide}}</span>
-          {%- endif -%}
-
+          {%- if more_authors > 0 -%}</span>{%- endif -%}
           </div>
 
           <!-- Journal/Book title and date -->
@@ -204,14 +155,14 @@
 
           {% if entry.abstract -%}
           <!-- Hidden abstract block -->
-          <div id="{{ entry.key }}-abstract" class="abstract hidden">
+          <div id="{{ entry.key }}-abstract" class="abstract publication-panel" hidden>
             <p>{{ entry.abstract }}</p>
           </div>
           {%- endif -%}
 
           {% if entry.bibtex_show -%}
           <!-- Hidden bibtex block -->
-          <div id="{{ entry.key }}-bibtex" class="bibtex hidden">
+          <div id="{{ entry.key }}-bibtex" class="bibtex publication-panel" hidden>
             {% highlight bibtex %}{{ entry.bibtex | hideCustomBibtex }}{% endhighlight %}
           </div>
           {%- endif %}

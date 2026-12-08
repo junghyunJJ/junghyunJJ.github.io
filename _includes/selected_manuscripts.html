@@ -4,7 +4,7 @@
   {% for work in works %}
   <li>
     <div class="row">
-      <div class="col-sm-2 preview"><img class="preview z-depth-1 rounded" src="{{ work.preview | prepend: '/assets/img/publication_preview/' | relative_url }}" alt="{{ work.preview_alt | escape }}" loading="lazy" width="600" height="480"></div>
+      <div class="col-sm-2 preview">{% include publication_figure.html file=work.preview alt=work.preview_alt title=work.title %}</div>
       <div id="{{ work.id }}" class="col-sm-8 publication-content">
         {% if work.role %}<div class="publication-role">{{ work.role | escape }}</div>{% endif %}
         <div class="title">{{ work.title | escape }}</div>
@@ -20,7 +20,7 @@
           {% if work.code_url %}<a href="{{ work.code_url | escape }}" class="btn btn-sm z-depth-0" role="button">Code</a>{% endif %}
         </div>
         {% if work.abstract %}
-        <div id="{{ work.id }}-abstract" class="abstract hidden">
+        <div id="{{ work.id }}-abstract" class="abstract publication-panel" hidden>
           <p>{{ work.abstract | escape }}</p>
         </div>
         {% endif %}
