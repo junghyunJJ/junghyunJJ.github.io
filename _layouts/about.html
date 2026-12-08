@@ -2,18 +2,33 @@
 layout: default
 ---
 <div class="academic-home">
-  <section class="hero" aria-labelledby="intro-title">
-    <div class="hero-copy">
-      <p class="eyebrow">{{ site.data.home.eyebrow }}</p>
-      <h1 id="intro-title">{{ site.first_name }} <em>{{ site.last_name }}</em></h1>
-      <p class="hero-tagline">{{ site.data.home.tagline }}</p>
-      <div class="hero-introduction">
-        <p>{{ site.data.home.introduction }}</p>
+  <section class="atlas-intro" aria-labelledby="intro-title">
+    <div class="atlas-spread">
+      <div class="atlas-intro-copy">
+        <p class="atlas-field">{{ site.data.home.eyebrow }}</p>
+        <h1 id="intro-title">{{ site.first_name }} <em>{{ site.last_name }}</em></h1>
+        <p class="atlas-intro-text">{{ site.data.home.tagline }}</p>
         {{ content }}
+        <div class="hero-actions">
+          <a class="academic-button primary" href="{{ '/research/' | relative_url }}">Explore research <span aria-hidden="true">↗</span></a>
+          <a class="academic-button" href="{{ '/assets/pdf/JJ_CV.pdf' | relative_url }}">Download CV <span aria-hidden="true">↓</span></a>
+        </div>
       </div>
-      <div class="hero-actions">
-        <a class="academic-button primary" href="{{ '/research/' | relative_url }}">Explore research <span aria-hidden="true">↗</span></a>
-        <a class="academic-button" href="{{ '/assets/pdf/JJ_CV.pdf' | relative_url }}">Download CV <span aria-hidden="true">↓</span></a>
+      <figure class="atlas-plate">
+        <img src="{{ '/assets/img/research/spatial-atlas.webp' | relative_url }}" alt="Conceptual tissue illustration with coral cell clusters and fine teal contours on paper." width="1100" height="825" fetchpriority="high">
+        <figcaption>
+          <div><span class="plate-medium">Spatial transcriptomics · Illustration</span>
+          <a href="#pending-deepmast">Inside the DeepMAST study <span aria-hidden="true">↘</span></a></div>
+        </figcaption>
+      </figure>
+    </div>
+    <div class="atlas-byline">
+      <div class="atlas-affiliation">
+        <img src="{{ page.profile.image | prepend: '/assets/img/' | relative_url }}" alt="Portrait of Junghyun Jung" width="58" height="58">
+        <div><p>Research Data Scientist</p>
+          <a href="https://www.cedars-sinai.edu/research/departments-institutes/computational-biomedicine.html">Computational Biomedicine · Cedars-Sinai Medical Center</a>
+          <span>Los Angeles, California</span>
+        </div>
       </div>
       <div class="hero-links">
         <a href="mailto:{{ site.email }}"><i class="fas fa-envelope" aria-hidden="true"></i><span>Email</span></a>
@@ -24,20 +39,11 @@ layout: default
         <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}"><i class="fab fa-linkedin" aria-hidden="true"></i><span>LinkedIn</span></a>
       </div>
     </div>
-    <aside class="hero-profile" aria-label="Current position">
-      <img src="{{ page.profile.image | prepend: '/assets/img/' | relative_url }}" alt="Portrait of Junghyun Jung" width="280" height="310" fetchpriority="high">
-      <div class="profile-caption">
-        <p class="eyebrow">Currently</p>
-        <p class="profile-role">Research Data Scientist</p>
-        <a href="https://www.cedars-sinai.edu/research/departments-institutes/computational-biomedicine.html">Computational Biomedicine<br>Cedars-Sinai Medical Center</a>
-        <p class="profile-location">Los Angeles, California</p>
-      </div>
-    </aside>
   </section>
 
   <section id="research" class="home-section" aria-labelledby="research-title">
     <div class="section-heading">
-      <div><p class="eyebrow">Research directions</p><h2 id="research-title">Questions that guide my work.</h2></div>
+      <h2 id="research-title">Research <em>directions</em></h2>
       <a class="section-link" href="{{ '/research/' | relative_url }}">Explore research <span aria-hidden="true">↗</span></a>
     </div>
     {% include research_cards.html %}
@@ -45,7 +51,7 @@ layout: default
 
   <section id="selected-work" class="home-section" aria-labelledby="selected-work-title">
     <div class="section-heading">
-      <div><p class="eyebrow">Selected work</p><h2 id="selected-work-title">Methods, evidence, and biological insight.</h2></div>
+      <h2 id="selected-work-title">Research <em>highlights</em></h2>
       <a class="section-link" href="{{ '/publications/' | relative_url }}">All publications <span aria-hidden="true">↗</span></a>
     </div>
     <div class="publications">{% include selected_manuscripts.html %}{% bibliography -f papers -q @*[selected=true] %}</div>
@@ -53,14 +59,14 @@ layout: default
 
   <section id="software" class="home-section" aria-labelledby="software-title">
     <div class="section-heading">
-      <div><p class="eyebrow">Open-source software</p><h2 id="software-title">Research ideas, made usable.</h2></div>
+      <h2 id="software-title">Open-source <em>software</em></h2>
       <a class="section-link" href="{{ '/software/' | relative_url }}">Explore software <span aria-hidden="true">↗</span></a>
     </div>
     {% include software_cards.html %}
   </section>
 
   <section id="updates" class="home-section" aria-labelledby="updates-title">
-    <div class="section-heading"><div><p class="eyebrow">Along the way</p><h2 id="updates-title">Recent updates.</h2></div></div>
+    <div class="section-heading"><h2 id="updates-title">Recent <em>updates</em></h2></div>
     <ol class="updates-list">
       {% assign recent_news = site.news | sort: 'date' | reverse %}
       {% for item in recent_news limit: 4 %}

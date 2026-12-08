@@ -1,6 +1,5 @@
-eyebrow: "AI × Bioinformatics × Computational Biology"
-tagline: "Building foundation models and AI agents for clinical data, spatial omics, and genetics."
-introduction: "I study how AI can learn from molecular and clinical data, connect scientific evidence, and generate testable hypotheses about human disease."
+eyebrow: "Computational biology & AI"
+tagline: "I build foundation models for clinical records and AI agents for spatial omics. My research connects genetic and molecular signals to human disease."
 research:
   - id: ehr-foundation-models
     title: "Foundation Models for Electronic Health Records"
