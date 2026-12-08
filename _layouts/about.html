@@ -14,22 +14,17 @@ layout: default
           <a class="academic-button" href="{{ '/assets/pdf/JJ_CV.pdf' | relative_url }}">Download CV <span aria-hidden="true">↓</span></a>
         </div>
       </div>
-      <figure class="atlas-plate">
-        <img src="{{ '/assets/img/research/spatial-atlas.webp' | relative_url }}" alt="Conceptual tissue illustration with coral cell clusters and fine teal contours on paper." width="1100" height="825" fetchpriority="high">
+      <figure class="atlas-portrait">
+        <img src="{{ page.profile.image | prepend: '/assets/img/' | relative_url }}" alt="Portrait of Junghyun Jung" width="450" height="608" fetchpriority="high">
         <figcaption>
-          <div><span class="plate-medium">Spatial transcriptomics · Illustration</span>
-          <a href="#pending-deepmast">Inside the DeepMAST study <span aria-hidden="true">↘</span></a></div>
+          <p>Research Data Scientist</p>
+          <a href="https://www.cedars-sinai.edu/research/departments-institutes/computational-biomedicine.html">Computational Biomedicine<br>Cedars-Sinai Medical Center</a>
+          <span>Los Angeles, California</span>
         </figcaption>
       </figure>
     </div>
     <div class="atlas-byline">
-      <div class="atlas-affiliation">
-        <img src="{{ page.profile.image | prepend: '/assets/img/' | relative_url }}" alt="Portrait of Junghyun Jung" width="58" height="58">
-        <div><p>Research Data Scientist</p>
-          <a href="https://www.cedars-sinai.edu/research/departments-institutes/computational-biomedicine.html">Computational Biomedicine · Cedars-Sinai Medical Center</a>
-          <span>Los Angeles, California</span>
-        </div>
-      </div>
+      <a class="atlas-study-link" href="#pending-deepmast">Inside the DeepMAST study <span aria-hidden="true">↘</span></a>
       <div class="hero-links">
         <a href="mailto:{{ site.email }}"><i class="fas fa-envelope" aria-hidden="true"></i><span>Email</span></a>
         <a href="https://scholar.google.com/citations?user={{ site.scholar_userid }}"><i class="ai ai-google-scholar" aria-hidden="true"></i><span>Google Scholar</span></a>

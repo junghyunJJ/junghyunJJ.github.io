@@ -7,5 +7,5 @@ scholar:
   sort_by: selected_order
   order: ascending
 profile:
-  image: junghyun-jung-avatar.webp
+  image: junghyun-jung-portrait.webp
 ---
