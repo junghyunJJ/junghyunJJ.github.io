@@ -21,29 +21,6 @@
   color-scheme: light;
 }
 
-html[data-theme="dark"] {
-  --global-bg-color: #151c19;
-  --global-code-bg-color: #1b241f;
-  --global-text-color: #e8ece6;
-  --global-text-color-light: #a8b4ad;
-  --global-theme-color: #a4c5b2;
-  --global-hover-color: #c4dece;
-  --global-divider-color: #38443c;
-  --global-card-bg-color: #1e2a22;
-  --global-footer-bg-color: #151c19;
-  --global-footer-text-color: #a8b4ad;
-  --global-footer-link-color: #a4c5b2;
-  --academic-border: #53695b;
-  --academic-number: #91a895;
-  --academic-soft-bg: #28382e;
-  --academic-tag-text: #c0d8c6;
-  --academic-panel-bg: #1e2a22;
-  --academic-summary-color: #bacabd;
-  --academic-badge-bg: #a5c4ad;
-  --academic-primary-text: #142017;
-  color-scheme: dark;
-}
-
 body { font-size: 16px; line-height: 1.7; font-weight: 400; }
 body.fixed-top-nav { padding-top: 76px; }
 a { color: var(--global-theme-color); }
