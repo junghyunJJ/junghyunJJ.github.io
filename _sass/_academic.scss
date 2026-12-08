@@ -90,8 +90,8 @@ main:focus { outline: none; }
   &.primary:hover { background: var(--global-hover-color); border-color: var(--global-hover-color); color: var(--academic-primary-text); }
 }
 .hero-links {
-  display: flex; flex-wrap: wrap; gap: 20px; margin-top: 24px;
-  a { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: var(--global-text-color-light); }
+  display: grid; grid-template-columns: repeat(3, max-content); gap: 7px 13px; margin-top: 12px;
+  a { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--global-text-color-light); }
   i, svg { width: 18px; flex-shrink: 0; font-size: 16px; line-height: 1; text-align: center; color: var(--global-theme-color); }
   svg { height: 16px; fill: currentColor; }
 }
@@ -107,7 +107,7 @@ main:focus { outline: none; }
 .research-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .research-card {
   display: flex; flex-direction: column; padding: 24px; border: 1px solid var(--global-divider-color); border-radius: 3px;
-  .research-number { font: italic 26px Georgia, serif; color: var(--academic-number); margin-bottom: 22px; }
+  .research-number { font: 26px Georgia, serif; color: var(--academic-number); margin-bottom: 22px; }
   h3 { font: 400 23px/1.3 Georgia, serif; margin-bottom: 16px; letter-spacing: -0.01em; }
   p { font-size: 14px; color: var(--global-text-color-light); line-height: 1.75; margin-bottom: 20px; }
   .text-link { margin-top: auto; }
@@ -231,7 +231,6 @@ main:focus { outline: none; }
   #navbar .nav-link { margin: 0; padding: 10px 0; }
   #navbar .navbar-collapse { text-align: left !important; padding: 16px 0; }
   #navbar .nav-link[aria-current="page"] { border: 0; }
-  .hero-links { gap: 16px; }
   .home-section { padding: 36px 0; }
   .section-heading { flex-direction: column; align-items: flex-start; gap: 16px; margin-bottom: 24px; }
   .section-heading h2 { font-size: 29px; }

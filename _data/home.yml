@@ -1,5 +1,5 @@
 eyebrow: "Computational biology & AI"
-tagline: "I build foundation models for clinical records and AI agents for spatial omics. My research connects genetic and molecular signals to human disease."
+tagline: "I build foundation models for clinical records and AI agents like [DeepMAST](#pending-deepmast) for spatial omics. My research connects genetic and molecular signals to human disease."
 research:
   - id: ehr-foundation-models
     title: "Foundation Models for Electronic Health Records"

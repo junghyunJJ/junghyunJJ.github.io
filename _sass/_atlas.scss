@@ -30,10 +30,12 @@ html[data-theme="dark"] {
   --academic-soft-bg: #253635;
 }
 
+em, i, cite, dfn, var, address { font-style: normal; }
+
 #navbar {
   .brand-monogram {
     color: var(--atlas-coral); border-color: var(--atlas-coral);
-    font: italic 21px/1 Georgia, serif; letter-spacing: -.14em; padding-right: .14em;
+    font: 21px/1 Georgia, serif; letter-spacing: -.14em; padding-right: .14em;
     border-radius: 50% 50% 2px 50%;
   }
   .brand-name { font: 20px Georgia, serif; letter-spacing: -.04em; }
@@ -55,11 +57,13 @@ html[data-theme="dark"] {
 .atlas-intro h1 {
   font: 400 clamp(78px, 7.45vw, 108px)/.91 Georgia, serif;
   letter-spacing: -.065em; margin: 0 0 25px;
-  em { display: block; color: var(--atlas-coral); font-weight: 400; }
+  span { display: block; color: var(--atlas-coral); font-weight: 400; }
 }
 .atlas-intro-text {
   max-width: 40ch; font-size: clamp(17px, 1.45vw, 21px);
   line-height: 1.55; color: var(--global-text-color); margin: 0 0 25px;
+  p { margin: 0; }
+  a { text-decoration: underline; text-underline-offset: .16em; }
 }
 .atlas-intro .academic-button {
   border-radius: 3px; padding: 10px 16px; gap: 16px;
@@ -69,45 +73,36 @@ html[data-theme="dark"] {
 .atlas-portrait {
   justify-self: center; margin: 0; width: min(100%, 276px);
   img { display: block; width: 100%; height: auto; border-radius: 3px; }
-  figcaption { margin-top: 16px; padding-left: 12px; border-left: 2px solid var(--atlas-coral); }
+}
+.atlas-position {
+  margin-top: 14px;
   p { margin: 0 0 3px; font: 21px/1.25 Georgia, serif; }
   a, span { display: block; font-size: 13px; line-height: 1.5; }
   span { margin-top: 3px; color: var(--global-text-color-light); }
-}
-.atlas-byline {
-  padding: 20px 0; border-top: 1px solid var(--global-divider-color);
-  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px;
-  .hero-links { margin: 0; gap: 10px 17px; }
-  .hero-links a { gap: 6px; }
-}
-.atlas-study-link {
-  font: 18px/1.4 Georgia, serif;
-  span { margin-left: 8px; color: var(--atlas-coral); }
 }
 .academic-home {
   .home-section { padding: clamp(36px, 4.4vw, 68px) 0; }
   .section-heading h2 {
     font-size: clamp(38px, 4vw, 56px); line-height: 1.1; letter-spacing: -.045em;
-    em { font-weight: 400; }
   }
   .section-link { text-decoration: underline; text-underline-offset: 5px; }
-  #research-title em, #software-title em { color: var(--atlas-teal); }
-  #selected-work-title em, #updates-title em { color: var(--atlas-coral); }
+  #research-title span, #software-title span { color: var(--atlas-teal); }
+  #selected-work-title span, #updates-title span { color: var(--atlas-coral); }
 }
 
 @media (max-width: 767px) {
   .atlas-spread { grid-template-columns: 1fr; gap: 28px; padding-bottom: 24px; }
   .atlas-intro h1 { font-size: clamp(58px, 11vw, 80px); line-height: 1.02; margin-bottom: 18px; }
-  .atlas-intro h1 em { display: inline; }
+  .atlas-intro h1 span { display: inline; }
   .atlas-field { margin-bottom: 14px; font-size: 10px; }
   .atlas-intro-text { margin-bottom: 18px; }
   .atlas-portrait {
-    justify-self: start; width: 100%; display: flex; align-items: center; gap: 18px;
-    img { width: clamp(88px, 26vw, 132px); flex-shrink: 0; }
-    figcaption { margin: 0; padding: 0; border: 0; }
-    p { font-size: 18px; }
+    justify-self: start; width: 100%; display: grid;
+    grid-template-columns: clamp(88px, 26vw, 132px) minmax(0, 1fr);
+    align-items: center; gap: 14px 18px;
+    .hero-links { grid-column: 1 / -1; margin-top: 0; }
   }
-  .atlas-byline { align-items: flex-start; flex-direction: column; }
-  .atlas-byline .hero-links { gap: 9px 16px; }
+  .atlas-position { margin: 0; }
+  .atlas-position p { font-size: 18px; }
   .academic-home .section-heading { gap: 12px; }
 }
