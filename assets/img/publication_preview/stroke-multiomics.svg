@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 480" role="img" aria-labelledby="multiomics-title multiomics-desc">
-  <title id="multiomics-title">Multiome-wide association study of ischemic stroke</title>
+  <title id="multiomics-title">Integrative Multi-Omics</title>
   <desc id="multiomics-desc">Conceptual overview of stroke GWAS and molecular QTL evidence, including RNA expression, splicing, enhancer RNA, and proteins. Multi-omic integration prioritizes risk genes, relevant tissues, and potential therapeutic targets. Association points, molecular tracks, and networks are illustrative rather than measured results.</desc>
   <style>
     :root { --paper: #222526; --panel: #2c2f30; --inset: #383b3c; --rule: #7c7e7d; --axis: #919390; --ink: #f0ece4; --muted: #b7b5b0; --sage: #a4c5b2; --blue: #8eb7c5; --violet: #b4a6cb; --gold: #d7bc87; }
@@ -14,8 +14,8 @@
   </defs>
   <rect x="1" y="1" width="598" height="478" rx="20" fill="var(--paper)" stroke="var(--rule)" stroke-width="2"/>
   <g font-family="system-ui, sans-serif">
-    <text x="26" y="49" fill="var(--ink)" font-size="30" font-weight="600">Multiome-wide association study</text>
-    <text x="26" y="80" fill="var(--muted)" font-size="24">Multi-omic evidence</text>
+    <text x="26" y="49" fill="var(--ink)" font-size="34" font-weight="600">Integrative Multi-Omics</text>
+    <text x="26" y="80" fill="var(--muted)" font-size="24">From genetic associations to therapeutic targets</text>
     <rect x="24" y="102" width="552" height="111" rx="12" fill="var(--panel)" stroke="var(--rule)"/>
     <path d="M300 118V197" stroke="var(--rule)"/>
     <text x="42" y="134" fill="var(--sage)" font-size="26">GWAS</text>
@@ -51,7 +51,7 @@
       <path d="M438 214V241"/>
     </g>
     <rect x="128" y="245" width="344" height="52" rx="12" fill="var(--inset)" stroke="var(--axis)" stroke-width="1.5"/>
-    <text x="300" y="279" text-anchor="middle" fill="var(--ink)" font-size="26" font-weight="500">Multi-omic integration</text>
+    <text x="300" y="279" text-anchor="middle" fill="var(--ink)" font-size="26" font-weight="500">Multi-Omics Integration</text>
     <g fill="none" stroke="var(--sage)" stroke-width="2.5">
       <path d="M300 298V315"/>
       <g marker-end="url(#multiomics-arrow)">
@@ -79,11 +79,11 @@
     </g>
     <g fill="none" stroke="var(--gold)" stroke-width="2.5">
       <circle cx="478" cy="382" r="19"/><circle cx="478" cy="382" r="9"/>
-      <path d="M478 355V363M478 401V410M451 382H459M497 382H505M489 376L515 361"/>
-      <rect x="509" y="357" width="37" height="16" rx="8" transform="rotate(-34 509 357)"/>
+      <path d="M478 355V363M478 401V410M451 382H459M497 382H505M488 379L510 374"/>
+      <rect x="509" y="369" width="37" height="16" rx="8" transform="rotate(-28 509 369)"/>
     </g>
-    <g text-anchor="middle" fill="var(--ink)" font-size="23">
-      <text x="108" y="435">Risk genes</text><text x="300" y="435">Tissues</text><text x="492" y="435">Targets</text>
+    <g text-anchor="middle" fill="var(--ink)" font-size="20" font-weight="500">
+      <text x="108" y="435">Risk Genes</text><text x="300" y="435">Relevant Tissues</text><text x="492" y="435">Drug Targets</text>
     </g>
   </g>
 </svg>

@@ -79,7 +79,7 @@ em, i, cite, dfn, var, address { font-style: normal; }
 .atlas-intro-text {
   max-width: 40ch; font-size: clamp(17px, 1.45vw, 21px);
   line-height: 1.55; color: var(--global-text-color); margin: 0 0 25px;
-  p { margin: 0; }
+  p { margin: 0; text-wrap: pretty; }
   a { text-decoration: underline; text-underline-offset: .16em; }
 }
 .atlas-intro .academic-button {

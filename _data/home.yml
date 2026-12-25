@@ -1,5 +1,5 @@
 eyebrow: "AI & Computational biology"
-tagline: "I build foundation models to learn from patient records and use integrative genomics to identify genes linked to disease. Spatial and single-cell omics help me study where those genes are active. I develop AI agents to check biological interpretations against the evidence."
+tagline: "I develop foundation models for electronic health records and AI agents for biological discovery. My research integrates statistical genetics, spatial and single-cell omics, and clinical data to uncover disease mechanisms and prioritize therapeutic targets."
 research:
   - id: ehr-foundation-models
     title: "Foundation Models for Electronic Health Records"

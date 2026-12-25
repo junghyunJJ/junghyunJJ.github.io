@@ -74,6 +74,30 @@ class SiteTests(unittest.TestCase):
         ]
         self.assertEqual(highlights[-2:], ["mars", "jia"])
 
+    def test_publication_authors_and_links(self):
+        html = (SITE / "publications/index.html").read_text()
+        self.assertFalse(r"\coname" in html or "X-Amz-Signature" in html)
+        self.assertTrue("Adam de Smith" in html)
+        published = html.split('id="published-work"', 1)[1]
+        entries = published.split('class="col-sm-8 publication-content"')[1:]
+        self.assertTrue(entries)
+        for entry in entries:
+            self.assertEqual(entry.count('class="author-self'), 1)
+        jia = html.split('id="jia"', 1)[1].split('class="periodical"', 1)[0]
+        self.assertLess(jia.index("Nicholas Mancuso"), jia.index("Serghei Mangul"))
+
+    def test_social_previews(self):
+        for route in ("", "research", "publications", "software"):
+            page = self.page(route)
+            meta = {m.get("property", m.get("name")): m.get("content") for m in page.elements("meta")}
+            canonical = next(link["href"] for link in page.elements("link") if link.get("rel") == "canonical")
+            self.assertEqual(meta["og:url"], canonical)
+            self.assertEqual(meta["og:image"], meta["twitter:image"])
+            image = urlsplit(meta["og:image"])
+            self.assertEqual(image.scheme, "https")
+            self.assertTrue((SITE / image.path.removeprefix(BASEURL).lstrip("/")).is_file())
+            self.assertTrue(meta["og:image:alt"])
+
     def test_home_images_are_accessible_and_exist(self):
         images = [i for i in self.page().elements("img") if "publication_preview" in i.get("src", "")]
         self.assertGreaterEqual(len(images), 3, "Selected research should include previews")
@@ -118,7 +142,10 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(path.read_bytes()[:5], b"%PDF-")
 
     def test_internal_development_files_are_not_published(self):
-        for path in ("docs", "tests", "NAIS.md", "assets/pdf/JJ_CV_full.pdf"):
+        for path in (
+            "docs", "tests", "NAIS.md", "assets/pdf/JJ_CV_full.pdf", "assets/pdf/JJ_CV.Rmd",
+            "_pages/about.html", "sample-posts", "projects", "blog", "repositories",
+        ):
             with self.subTest(path=path):
                 self.assertFalse((SITE / path).exists(), f"Internal file published: {path}")
 

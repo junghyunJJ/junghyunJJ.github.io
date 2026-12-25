@@ -57,9 +57,9 @@ max_width: 1120px
 # Open Graph & Schema.org
 # -----------------------------------------------------------------------------
 # Display links to the page with a preview object on social media.
-serve_og_meta: false # Include Open Graph meta tags in the HTML head
+serve_og_meta: true # Include Open Graph meta tags in the HTML head
 serve_schema_org: false # Include Schema.org in the HTML head
-og_image: # The site-wide (default for all links) Open Graph preview image
+og_image: /assets/img/junghyun-jung-social.png
 
 # -----------------------------------------------------------------------------
 # Social integration
@@ -168,7 +168,29 @@ kramdown:
 # Includes & excludes
 include: ['_pages']
 exclude:
+  # Retired pages and the bundled al-folio examples stay in the source tree.
+  - _pages/about.html
+  - _pages/repositories.md
+  - _posts
+  - _projects
+  - blog
+  - README.md
+  - CONTRIBUTING.md
+  - assets/bibliography/2018-12-22-distill.bib
+  - assets/img/al-folio-preview.png
+  - assets/img/code-screenshot.png
+  - assets/img/distill-screenshot.png
+  - assets/img/math-screenshot.png
+  - assets/img/photos-screenshot.png
+  - assets/img/projects-screenshot.png
+  - assets/img/publications-screenshot.png
+  # Publish only the public CV, never the sources or the version with references.
+  - assets/pdf/JJ_CV.Rmd
+  - assets/pdf/JJ_CV.zip
   - assets/pdf/JJ_CV_full.pdf
+  - assets/pdf/example_pdf.pdf
+  - assets/pdf/svm-latex-cv.tex
+  - assets/pdf/svm-latex-cv.log
   - bin
   - Gemfile
   - Gemfile.lock

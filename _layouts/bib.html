@@ -32,6 +32,10 @@
           <!-- Author -->
           <div class="author">
           {% assign author_array_size = entry.author_array | size %}
+          {% assign last_author = entry.author_array | last %}
+          {% if last_author.last == 'others' %}
+            {% assign author_array_size = author_array_size | minus: 1 %}
+          {% endif %}
 
           {% assign author_array_limit = author_array_size %}
           {%- if site.max_author_limit and author_array_size > site.max_author_limit %}
@@ -39,9 +43,9 @@
           {% endif %}
 
           {%- assign more_authors = author_array_size | minus: author_array_limit -%}
-          {%- for author in entry.author_array -%}
+          {%- for author in entry.author_array limit: author_array_size -%}
             {%- if forloop.index0 == author_array_limit -%}
-              <button type="button" class="more-authors" aria-expanded="false" aria-controls="{{ entry.key }}-authors">Show {{ more_authors }} more author{% if more_authors > 1 %}s{% endif %}</button>
+              <button type="button" class="more-authors" aria-expanded="false" aria-controls="{{ entry.key }}-authors">Show {% unless last_author.last == 'others' %}{{ more_authors }} {% endunless %}more author{% if more_authors > 1 %}s{% endif %}</button>
               <span class="additional-authors" id="{{ entry.key }}-authors" hidden>
             {%- endif -%}
             {%- assign author_is_self = false -%}
@@ -62,17 +66,24 @@
             {%- endif -%}
             
             {%- unless forloop.first or forloop.index0 == author_array_limit -%}
-              ,&nbsp;{%- if forloop.last -%}and&nbsp;{%- endif -%}
+              ,&nbsp;{%- if forloop.last and last_author.last != 'others' -%}and&nbsp;{%- endif -%}
             {%- endunless -%}
+            {%- capture author_name -%}
+              {% if author.first != blank %}{{ author.first }} {% endif %}{% if author.prefix != blank %}{{ author.prefix }} {% endif %}{{ author.last }}
+            {%- endcapture -%}
             {%- if author_is_self -%}
-              <em class="author-self{% if forloop.first or work_summary.role contains 'Co-first author' %} author-first{% endif %}">{{ author.first | escape }} {{ author.last | escape }}</em>
+              <em class="author-self{% if forloop.first or work_summary.role contains 'Co-first author' %} author-first{% endif %}">{{ author_name | escape }}</em>
             {%- elsif coauthor_url -%}
-              <a href="{{ coauthor_url | escape }}">{{ author.first | escape }} {{ author.last | escape }}</a>
+              <a href="{{ coauthor_url | escape }}">{{ author_name | escape }}</a>
             {%- else -%}
-              {{ author.first | escape }} {{ author.last | escape }}
+              {{ author_name | escape }}
             {%- endif -%}
           {%- endfor -%}
+          {%- if last_author.last == 'others' -%}, et al.{%- endif -%}
           {%- if more_authors > 0 -%}</span>{%- endif -%}
+          {% if work_summary.consortium %}
+            <div>Consortium contributor: <em class="author-self">{{ site.scholar.first_name }} {{ site.scholar.last_name }}</em></div>
+          {% endif %}
           </div>
 
           <!-- Journal/Book title and date -->

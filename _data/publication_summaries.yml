@@ -9,7 +9,7 @@ zhang2023scalable:
   summary: "Introduced FactorGo, a scalable variational factor analysis method for finding pleiotropic components across thousands of GWAS summary statistics and connecting them to tissue and disease biology."
   topic: "Scalable statistical genetics"
 jung2023novel:
-  preview_alt: "Stroke multi-omics: GWAS and molecular QTL evidence integrated to prioritize risk genes, relevant tissues, and potential therapeutic targets."
+  preview_alt: "Integrative Multi-Omics. Combining GWAS and molecular QTL data helps prioritize risk genes, relevant tissues, and candidate drug targets."
   role: "First & co-corresponding author"
   contribution: "Led the study narrative, computational analyses, figure development, and manuscript writing."
   summary: "Integrated ischemic stroke GWAS with molecular QTL resources across many tissues to prioritize risk genes, regulatory mechanisms, shared traits, and potential therapeutic candidates."
@@ -40,15 +40,19 @@ butler2022exome:
   preview_alt: "Exome and genome cohorts feed gene burden testing, highlighting rare deleterious TLR7 variants associated with severe COVID-19."
 
 covid2022first:
+  consortium: true
   preview_alt: "International GWAS meta-analysis maps updated COVID-19 susceptibility and severity loci, including SFTPD, MUC5B and ACE2."
 
 kousathanas2022whole:
+  consortium: true
   preview_alt: "Whole-genome case-control study integrates WGS, expression and MR evidence to implicate viral control and inflammatory lung injury with coagulation in critical COVID-19."
 
 fallerini2021common:
+  consortium: true
   preview_alt: "Common through ultra-rare exonic variants become Boolean gene features, are selected using LASSO, and form an interpretable Integrated PolyGenic Score for COVID-19 severity."
 
 d2021sars:
+  consortium: true
   preview_alt: "GWAS and expression QTL evidence are combined using colocalization and fine mapping to connect COVID-19 susceptibility and severity signals to gene expression across tissues."
 
 povysil2021rare:
