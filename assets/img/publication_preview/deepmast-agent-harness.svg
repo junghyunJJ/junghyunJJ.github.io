@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 480" role="img" aria-labelledby="deepmast-title deepmast-desc">
-  <title id="deepmast-title">DeepMAST: an evidence-governed agent harness</title>
+  <title id="deepmast-title">AI Agents for Spatial Omics</title>
   <desc id="deepmast-desc">Conceptual overview of DeepMAST. Spatial transcriptomics data and evidence resources, including literature and biological databases, feed agents built from task-specific skills and MCP-connected tools, which work within custom guardrails and a validation-driven repair loop. The harness returns biological interpretation, follow-up recommendations, and drug target prioritization. Spots and icons are illustrative rather than measured results.</desc>
   <style>
     :root { --paper: #222526; --panel: #2c2f30; --inset: #383b3c; --rule: #7c7e7d; --axis: #919390; --ink: #f0ece4; --muted: #b7b5b0; --sage: #a4c5b2; --blue: #8eb7c5; --violet: #b4a6cb; --gold: #d7bc87; }
@@ -14,12 +14,12 @@
   </defs>
   <rect x="1" y="1" width="598" height="478" rx="20" fill="var(--paper)" stroke="var(--rule)" stroke-width="2"/>
   <g font-family="system-ui, sans-serif">
-    <text x="26" y="49" fill="var(--ink)" font-size="34" font-weight="600">DeepMAST</text>
-    <text x="26" y="80" fill="var(--muted)" font-size="24">Evidence-governed agent harness</text>
+    <text x="26" y="49" fill="var(--ink)" font-size="34" font-weight="600">AI Agents for Spatial Omics</text>
+    <text x="26" y="80" fill="var(--muted)" font-size="24">From spatial patterns to candidate drug targets</text>
     <rect x="24" y="102" width="552" height="111" rx="12" fill="var(--panel)" stroke="var(--rule)"/>
     <path d="M300 118V197" stroke="var(--rule)"/>
-    <text x="42" y="134" fill="var(--sage)" font-size="26">Spatial data</text>
-    <text x="322" y="134" fill="var(--blue)" font-size="26">Evidence</text>
+    <text x="42" y="134" fill="var(--sage)" font-size="22">Spatial Omics Data</text>
+    <text x="322" y="134" fill="var(--blue)" font-size="22">Literature &amp; Databases</text>
     <g fill="var(--sage)">
       <circle cx="81" cy="152" r="3.4"/><circle cx="92" cy="152" r="3.4"/><circle cx="103" cy="152" r="3.4"/><circle cx="53.5" cy="161.5" r="3.4"/><circle cx="64.5" cy="161.5" r="3.4"/><circle cx="75.5" cy="161.5" r="3.4"/><circle cx="86.5" cy="161.5" r="3.4"/><circle cx="97.5" cy="161.5" r="3.4"/><circle cx="108.5" cy="161.5" r="3.4"/><circle cx="48" cy="171" r="3.4"/><circle cx="59" cy="171" r="3.4"/><circle cx="70" cy="171" r="3.4"/><circle cx="81" cy="171" r="3.4"/><circle cx="92" cy="171" r="3.4"/><circle cx="103" cy="171" r="3.4"/><circle cx="53.5" cy="180.5" r="3.4"/><circle cx="64.5" cy="180.5" r="3.4"/><circle cx="75.5" cy="180.5" r="3.4"/><circle cx="86.5" cy="180.5" r="3.4"/><circle cx="97.5" cy="180.5" r="3.4"/><circle cx="59" cy="190" r="3.4"/><circle cx="70" cy="190" r="3.4"/><circle cx="81" cy="190" r="3.4"/><circle cx="92" cy="190" r="3.4"/><circle cx="86.5" cy="199.5" r="3.4"/>
     </g>
@@ -58,7 +58,7 @@
       <path d="M47 266A12 12 0 0 1 69 264" marker-end="url(#deepmast-arrow)"/>
       <path d="M69 276A12 12 0 0 1 47 278" marker-end="url(#deepmast-arrow)"/>
     </g>
-    <text x="318" y="279" text-anchor="middle" fill="var(--ink)" font-size="25" font-weight="500">Skills + MCP + Guardrail + Loop</text>
+    <text x="318" y="279" text-anchor="middle" fill="var(--ink)" font-size="27" font-weight="600">Analyze  →  Verify  →  Refine</text>
     <g fill="none" stroke="var(--axis)" stroke-width="2" marker-end="url(#deepmast-arrow)">
       <path d="M108 298V340"/>
       <path d="M300 298V340"/>
@@ -89,7 +89,7 @@
     <circle cx="511" cy="402" r="11" fill="var(--inset)" stroke="var(--sage)" stroke-width="2"/>
     <path d="M506 402L510 406L517 398" fill="none" stroke="var(--sage)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
     <g text-anchor="middle" fill="var(--ink)" font-size="21">
-      <text x="108" y="435">Interpretation</text><text x="300" y="435">Follow-up</text><text x="492" y="435">Drug targets</text>
+      <text x="108" y="435">Interpretation</text><text x="300" y="435">Next Analyses</text><text x="492" y="435">Drug Targets</text>
     </g>
   </g>
 </svg>
