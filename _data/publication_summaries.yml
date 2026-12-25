@@ -15,7 +15,7 @@ jung2023novel:
   summary: "Integrated ischemic stroke GWAS with molecular QTL resources across many tissues to prioritize risk genes, regulatory mechanisms, shared traits, and potential therapeutic candidates."
   topic: "Integrative multi-omics"
 mars:
-  preview_alt: "MARS: multiple variant signals and alternative causal configurations combined in a locus association test."
+  preview_alt: "Statistical Genetics. A set-based test combines evidence from alternative causal configurations to assess locus association using GWAS summary statistics."
   role: "Co-first author"
   contribution: "Performed computational experiments to evaluate MARS and co-wrote the manuscript."
   summary: "Developed MARS, a summary-statistics association test that models allelic heterogeneity to improve power for detecting risk loci with multiple causal variants."
