@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 480" role="img" aria-labelledby="immunogenomics-title immunogenomics-desc">
-  <title id="immunogenomics-title">JIA immunogenomics: connecting risk evidence to T-cell populations</title>
-  <desc id="immunogenomics-desc">Conceptual schematic of juvenile idiopathic arthritis immunogenomics. Risk-gene expression, protein evidence, and HLA alleles converge in an integrated evidence network that informs the study of distinct T-cell populations and expanded clones. Glyphs are illustrative, not measured results or confirmed causal relationships.</desc>
+  <title id="immunogenomics-title">Integrative Immunogenomics</title>
+  <desc id="immunogenomics-desc">A general framework connecting GWAS, TWAS, PWAS, and HLA evidence with single-cell analysis and T-cell and B-cell receptor repertoires. The juvenile idiopathic arthritis study examined T-cell receptor repertoires. All marks are illustrative.</desc>
   <style>
     :root { --paper: #222526; --panel: #2c2f30; --rule: #7c7e7d; --ink: #f0ece4; --muted: #b7b5b0; --sage: #a4c5b2; --blue: #8eb7c5; --violet: #b4a6cb; --gold: #d7bc87; }
     @media (prefers-color-scheme: light) {
@@ -8,105 +8,128 @@
     }
   </style>
   <defs>
-    <marker id="immune-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="userSpaceOnUse">
-      <path d="M1 1 6 4 1 7" fill="none" stroke="var(--muted)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-    </marker>
     <g id="immune-cell">
-      <circle r="15" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="2"/>
-      <circle r="5" fill="currentColor" fill-opacity="0.65"/>
-      <path d="M0-15v-8m0 2-5-5m5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <circle r="13" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="2"/>
+      <circle cx="-2" cy="1" r="6" fill="currentColor" fill-opacity=".65"/>
     </g>
+    <g id="tcr" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="4">
+      <path d="M-4 0v-16l-5-7m13 23v-16l5-7M-4-9h8"/>
+    </g>
+    <path id="bcr" d="M0 0v-12l-10-11M0-12l10-11" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
   </defs>
   <rect x="1" y="1" width="598" height="478" rx="20" fill="var(--paper)" stroke="var(--rule)" stroke-width="2"/>
   <g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
-    <text x="28" y="49" fill="var(--ink)" font-size="32" font-weight="650">JIA immunogenomics</text>
-    <text x="28" y="83" fill="var(--muted)" font-size="24">From risk to immune biology</text>
+    <text x="28" y="49" fill="var(--ink)" font-size="34" font-weight="700">Integrative Immunogenomics</text>
+    <text x="28" y="82" fill="var(--muted)" font-size="24">From genetic risk to immune cell diversity</text>
+
     <g fill="var(--panel)" stroke="var(--rule)" stroke-width="1.5">
-      <rect x="24" y="108" width="170" height="124" rx="13"/>
-      <rect x="215" y="108" width="170" height="124" rx="13"/>
-      <rect x="406" y="108" width="170" height="124" rx="13"/>
+      <rect x="24" y="104" width="129" height="116" rx="13"/>
+      <rect x="165" y="104" width="129" height="116" rx="13"/>
+      <rect x="306" y="104" width="129" height="116" rx="13"/>
+      <rect x="447" y="104" width="129" height="116" rx="13"/>
     </g>
-    <g text-anchor="middle" fill="var(--ink)" font-size="26" font-weight="550">
-      <text x="109" y="142">Genes</text>
-      <text x="300" y="142">Proteins</text>
-      <text x="491" y="142">HLA</text>
+    <g text-anchor="middle" fill="var(--ink)" font-size="27" font-weight="600">
+      <text x="88.5" y="139">GWAS</text>
+      <text x="229.5" y="139">TWAS</text>
+      <text x="370.5" y="139">PWAS</text>
+      <text x="511.5" y="139">HLA</text>
     </g>
-    <!-- Gene-expression evidence: a sequence helix beside expression traces. -->
-    <g fill="none" stroke="var(--sage)" stroke-width="2.6" stroke-linecap="round">
-      <path d="M47 160c32 14 0 38 32 53M79 160c-32 14 0 38-32 53"/>
-      <path d="M50 164h26m-19 11h12m-12 12h12m-19 13h26m-24 10h22" stroke-opacity="0.55" stroke-width="2"/>
-      <path d="M98 176h15l8-13 9 24 10-11h33M98 204h14l10-7 9 12 11-19 9 14h22"/>
+    <!-- Illustrative association peaks, expression, proteins, and HLA alleles. -->
+    <g fill="var(--gold)">
+      <path d="M39 204h99" stroke="var(--rule)" stroke-width="2"/>
+      <path d="M39 171h99" stroke="var(--gold)" stroke-width="1.6" stroke-dasharray="4 4" opacity=".65"/>
+      <path d="M44 194h0M50 190h0M54 197h0M59 186h0M65 196h0M78 187h0M85 198h0M90 193h0M94 187h0M100 196h0M105 190h0M110 196h0M119 184h0M123 197h0M128 190h0M133 196h0" stroke="var(--gold)" stroke-width="5" stroke-linecap="round" opacity=".72"/>
+      <circle cx="65" cy="177" r="3.5"/><circle cx="70" cy="156" r="5"/><circle cx="75" cy="168" r="3.5"/>
+      <circle cx="108" cy="179" r="3.5"/><circle cx="114" cy="164" r="5"/><circle cx="134" cy="183" r="3.5"/>
     </g>
-    <!-- Protein associations, drawn without assigning quantitative weights. -->
-    <g stroke="var(--blue)" stroke-width="2" stroke-opacity="0.7">
-      <path d="m246 187 28-22 28 24 27-24 27 31-33 15-21-22-28 21-28-23m28-22v45m55-45-6 46" fill="none"/>
-      <g fill="var(--blue)" stroke="var(--paper)" stroke-width="3">
-        <circle cx="246" cy="187" r="7"/><circle cx="274" cy="165" r="8"/>
-        <circle cx="274" cy="210" r="7"/><circle cx="302" cy="189" r="10"/>
-        <circle cx="329" cy="165" r="7"/><circle cx="323" cy="211" r="7"/>
-        <circle cx="356" cy="196" r="8"/>
+    <g transform="translate(144 35) scale(.78)">
+      <g fill="none" stroke="var(--sage)" stroke-width="2.6" stroke-linecap="round">
+        <path d="M47 160c32 14 0 38 32 53M79 160c-32 14 0 38-32 53"/>
+        <path d="M50 164h26m-19 11h12m-12 12h12m-19 13h26m-24 10h22" stroke-opacity="0.55" stroke-width="2"/>
+        <path d="M98 176h15l8-13 9 24 10-11h33M98 204h14l10-7 9 12 11-19 9 14h22"/>
       </g>
     </g>
-    <!-- Parallel allele bands represent complementary HLA evidence. -->
-    <g fill="var(--violet)" fill-opacity="0.17" stroke="var(--violet)" stroke-width="1.7">
-      <rect x="430" y="160" width="122" height="12" rx="5"/>
-      <rect x="430" y="181" width="122" height="12" rx="5"/>
-      <rect x="430" y="202" width="122" height="12" rx="5"/>
+    <g transform="translate(135 34) scale(.78)">
+      <g stroke="var(--blue)" stroke-width="2" stroke-opacity="0.7">
+        <path d="m246 187 28-22 28 24 27-24 27 31-33 15-21-22-28 21-28-23m28-22v45m55-45-6 46" fill="none"/>
+        <g fill="var(--blue)" stroke="var(--paper)" stroke-width="3">
+          <circle cx="246" cy="187" r="7"/><circle cx="274" cy="165" r="8"/>
+          <circle cx="274" cy="210" r="7"/><circle cx="302" cy="189" r="10"/>
+          <circle cx="329" cy="165" r="7"/><circle cx="323" cy="211" r="7"/>
+          <circle cx="356" cy="196" r="8"/>
+        </g>
+      </g>
     </g>
-    <g fill="var(--violet)">
-      <rect x="444" y="160" width="22" height="12" rx="3"/>
-      <rect x="493" y="160" width="15" height="12" rx="3"/>
-      <rect x="455" y="181" width="16" height="12" rx="3"/>
-      <rect x="515" y="202" width="24" height="12" rx="3"/>
+    <g transform="translate(119 29) scale(.80)">
+      <g fill="var(--violet)" fill-opacity="0.17" stroke="var(--violet)" stroke-width="1.7">
+        <rect x="430" y="160" width="122" height="12" rx="5"/>
+        <rect x="430" y="181" width="122" height="12" rx="5"/>
+        <rect x="430" y="202" width="122" height="12" rx="5"/>
+      </g>
+      <g fill="var(--violet)">
+        <rect x="444" y="160" width="22" height="12" rx="3"/>
+        <rect x="493" y="160" width="15" height="12" rx="3"/>
+        <rect x="455" y="181" width="16" height="12" rx="3"/>
+        <rect x="515" y="202" width="24" height="12" rx="3"/>
+      </g>
+      <g fill="var(--gold)">
+        <rect x="491" y="181" width="29" height="12" rx="3"/>
+        <rect x="450" y="202" width="26" height="12" rx="3"/>
+      </g>
     </g>
-    <g fill="var(--gold)">
-      <rect x="491" y="181" width="29" height="12" rx="3"/>
-      <rect x="450" y="202" width="26" height="12" rx="3"/>
+
+    <g fill="none" stroke="var(--muted)" stroke-width="2.5">
+      <path d="M88.5 220v6q0 14 14 14H163q14 0 14 14v4M229.5 220v38"/>
+      <path d="M511.5 220v6q0 14-14 14H437q-14 0-14 14v4M370.5 220v38"/>
+      <path d="M151.5 318v30M433.5 318v30"/>
     </g>
-    <g fill="none" stroke="var(--muted)" stroke-width="2" stroke-opacity="0.75" marker-end="url(#immune-arrow)">
-      <path d="M109 234v17q0 44 138 44"/>
-      <path d="M300 234v40"/>
-      <path d="M491 234v17q0 44-138 44"/>
+    <rect x="91" y="258" width="418" height="60" rx="30" stroke="var(--sage)" stroke-width="2" fill="var(--sage)" fill-opacity=".1"/>
+    <g transform="translate(-71 65) scale(.74)">
+      <g fill="none" stroke="var(--muted)" stroke-width="2" stroke-opacity="0.7">
+        <path d="m260 296 25-13 17 17 27-17 12 21-36 15-20-36 20 36-45-23 69-13"/>
+      </g>
+      <g stroke="var(--paper)" stroke-width="2.5">
+        <circle cx="260" cy="296" r="7" fill="var(--sage)"/>
+        <circle cx="285" cy="283" r="7" fill="var(--sage)"/>
+        <circle cx="302" cy="300" r="10" fill="var(--ink)"/>
+        <circle cx="329" cy="283" r="7" fill="var(--blue)"/>
+        <circle cx="341" cy="304" r="7" fill="var(--violet)"/>
+        <circle cx="305" cy="319" r="7" fill="var(--gold)"/>
+      </g>
     </g>
-    <rect x="230" y="243" width="140" height="25" rx="5" fill="var(--paper)"/>
-    <text x="300" y="264" text-anchor="middle" fill="var(--ink)" font-size="23">Integration</text>
-    <g fill="none" stroke="var(--muted)" stroke-width="2" stroke-opacity="0.7">
-      <path d="m260 296 25-13 17 17 27-17 12 21-36 15-20-36 20 36-45-23 69-13"/>
-    </g>
-    <g stroke="var(--paper)" stroke-width="2.5">
-      <circle cx="260" cy="296" r="7" fill="var(--sage)"/>
-      <circle cx="285" cy="283" r="7" fill="var(--sage)"/>
-      <circle cx="302" cy="300" r="10" fill="var(--ink)"/>
-      <circle cx="329" cy="283" r="7" fill="var(--blue)"/>
-      <circle cx="341" cy="304" r="7" fill="var(--violet)"/>
-      <circle cx="305" cy="319" r="7" fill="var(--gold)"/>
-    </g>
-    <g fill="none" stroke="var(--muted)" stroke-width="2" stroke-opacity="0.7" marker-end="url(#immune-arrow)">
-      <path d="M279 320q-30 14-149 24"/>
-      <path d="M302 329v17"/>
-      <path d="M327 320q30 14 143 24"/>
-    </g>
-    <!-- Distinct receptor-bearing populations; repeated glyphs suggest clones. -->
-    <g stroke-width="1.5" stroke-dasharray="4 6" fill-opacity="0.05">
-      <ellipse cx="130" cy="386" rx="71" ry="40" fill="var(--sage)" stroke="var(--sage)"/>
-      <ellipse cx="300" cy="386" rx="71" ry="40" fill="var(--blue)" stroke="var(--blue)"/>
-      <ellipse cx="470" cy="386" rx="71" ry="40" fill="var(--violet)" stroke="var(--violet)"/>
+    <text x="343" y="297" font-size="26" text-anchor="middle" font-weight="600" fill="var(--ink)">Multi-omics integration</text>
+
+    <g fill="var(--panel)" stroke="var(--rule)" stroke-width="1.5">
+      <rect x="24" y="348" width="255" height="112" rx="13"/>
+      <rect x="291" y="348" width="285" height="112" rx="13"/>
     </g>
     <g color="var(--sage)">
-      <use href="#immune-cell" x="99" y="391"/>
-      <use href="#immune-cell" x="132" y="372"/>
-      <use href="#immune-cell" x="163" y="394"/>
+      <use href="#immune-cell" x="79" y="385"/><use href="#immune-cell" x="105" y="399"/>
+      <use href="#immune-cell" x="106" y="370"/>
     </g>
     <g color="var(--blue)">
-      <use href="#immune-cell" x="269" y="393"/>
-      <use href="#immune-cell" x="301" y="372"/>
-      <use href="#immune-cell" x="333" y="394"/>
+      <use href="#immune-cell" x="146" y="396"/><use href="#immune-cell" x="167" y="373"/>
     </g>
     <g color="var(--violet)">
-      <use href="#immune-cell" x="438" y="392"/>
-      <use href="#immune-cell" x="471" y="372"/>
-      <use href="#immune-cell" x="503" y="394"/>
+      <use href="#immune-cell" x="199" y="378"/><use href="#immune-cell" x="224" y="395"/>
+      <use href="#immune-cell" x="194" y="407"/>
     </g>
-    <text x="300" y="456" text-anchor="middle" fill="var(--ink)" font-size="26" font-weight="550">T-cell populations</text>
+    <!-- Paired T-cell receptor chains and Y-shaped B-cell receptors. -->
+    <g color="var(--sage)">
+      <path d="M328 411q48-37 96 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+      <use href="#tcr" transform="translate(345 400) rotate(-22)"/>
+      <use href="#tcr" transform="translate(376 391)"/>
+      <use href="#tcr" transform="translate(407 400) rotate(22)"/>
+    </g>
+    <g color="var(--blue)">
+      <path d="M444 411q48-37 96 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+      <use href="#bcr" transform="translate(461 400) rotate(-22)"/>
+      <use href="#bcr" transform="translate(492 391)"/>
+      <use href="#bcr" transform="translate(523 400) rotate(22)"/>
+    </g>
+    <g fill="var(--ink)" font-size="24" font-weight="600" text-anchor="middle">
+      <text x="151.5" y="444">Single-cell analysis</text>
+      <text x="433.5" y="444">TCR/BCR repertoires</text>
+    </g>
   </g>
 </svg>

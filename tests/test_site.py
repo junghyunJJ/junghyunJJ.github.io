@@ -67,6 +67,13 @@ class SiteTests(unittest.TestCase):
         ids = {attrs["id"] for _, attrs in self.page("publications").tags if "id" in attrs}
         self.assertEqual(keys - ids, set(), "A bibliography entry was omitted")
 
+    def test_immunogenomics_follows_mars_on_home(self):
+        highlights = [
+            item["id"] for item in self.page().elements("div")
+            if "publication-content" in item.get("class", "").split()
+        ]
+        self.assertEqual(highlights[-2:], ["mars", "jia"])
+
     def test_home_images_are_accessible_and_exist(self):
         images = [i for i in self.page().elements("img") if "publication_preview" in i.get("src", "")]
         self.assertGreaterEqual(len(images), 3, "Selected research should include previews")
@@ -111,7 +118,7 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(path.read_bytes()[:5], b"%PDF-")
 
     def test_internal_development_files_are_not_published(self):
-        for path in ("docs", "tests", "NAIS.md"):
+        for path in ("docs", "tests", "NAIS.md", "assets/pdf/JJ_CV_full.pdf"):
             with self.subTest(path=path):
                 self.assertFalse((SITE / path).exists(), f"Internal file published: {path}")
 

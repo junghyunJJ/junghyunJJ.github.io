@@ -168,6 +168,7 @@ kramdown:
 # Includes & excludes
 include: ['_pages']
 exclude:
+  - assets/pdf/JJ_CV_full.pdf
   - bin
   - Gemfile
   - Gemfile.lock

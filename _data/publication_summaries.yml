@@ -1,8 +1,8 @@
 jia:
-  preview_alt: "JIA immunogenomics: gene, protein, and HLA evidence integrated with single-cell T-cell populations."
+  preview_alt: "Integrative Immunogenomics. A general framework linking GWAS, TWAS, PWAS, and HLA data with single-cell analysis and TCR/BCR repertoires. The JIA study examined TCR repertoires."
   role: "Co-corresponding author"
   contribution: "Co-designed the study, performed data analyses, and co-wrote the manuscript."
-  summary: "Integrated TWAS, PWAS, genetic architecture, HLA typing, and single-cell immune repertoire analyses to prioritize genes, proteins, and T cell populations associated with juvenile idiopathic arthritis risk."
+  summary: "Integrated GWAS data with TWAS, PWAS, HLA typing, and single-cell TCR analysis to identify genes, proteins, and T-cell populations associated with juvenile idiopathic arthritis risk."
   topic: "Integrative immunogenomics"
 zhang2023scalable:
   preview_alt: "FactorGo decomposes GWAS summary data into latent pleiotropic factors and trait loadings linked to tissue and shared disease biology."
