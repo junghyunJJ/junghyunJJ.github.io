@@ -1,4 +1,4 @@
-eyebrow: "Computational biology & AI"
+eyebrow: "AI & Computational biology"
 tagline: "I build foundation models to learn from patient records and use integrative genomics to identify genes linked to disease. Spatial and single-cell omics help me study where those genes are active. I develop AI agents to check biological interpretations against the evidence."
 research:
   - id: ehr-foundation-models
